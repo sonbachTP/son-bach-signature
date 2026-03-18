@@ -1,129 +1,244 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sơn Bạch Signature</title>
-
-<style>
-body{
-  margin:0;
-  font-family:Arial;
-  background:#000;
-  color:#fff;
-}
-
-.wrap{max-width:720px;margin:auto;padding:15px}
-
-.hero{
-  text-align:center;
-  padding:30px 15px;
-  border:1px solid #5d4511;
-  border-radius:20px;
-}
-
-h1{color:#ffd56a}
-
-.price{
-  font-size:40px;
-  color:#ffd56a;
-  margin:15px 0;
-}
-
-.card{
-  margin-top:20px;
-  padding:20px;
-  border:1px solid #5d4511;
-  border-radius:20px;
-}
-
-input,select,textarea{
-  width:100%;
-  margin-top:10px;
-  padding:12px;
-  border-radius:10px;
-  border:1px solid #5d4511;
-  background:#111;
-  color:#fff;
-}
-
-button{
-  margin-top:15px;
-  width:100%;
-  padding:14px;
-  background:#ffd56a;
-  border:none;
-  font-weight:bold;
-  border-radius:10px;
-}
-
-#result{margin-top:15px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sơn Bạch Signature | Tài sản lõi Q1</title>
+  <style>
+    :root{
+      --bg:#070707;
+      --card:#111111;
+      --gold:#ffd56a;
+      --gold2:#c99a1e;
+      --text:#f6f1dd;
+      --muted:#cbb77a;
+      --line:#5d4511;
+      --red:#dd2222;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#050505,#0a0a0a 30%,#050505);
+      color:var(--text);
+    }
+    .wrap{
+      width:min(1100px,92%);
+      margin:0 auto;
+      padding:28px 0 60px;
+    }
+    .hero{
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:34px 22px;
+      background:
+        radial-gradient(circle at top, rgba(255,213,106,.10), transparent 35%),
+        linear-gradient(180deg,#111,#070707);
+      box-shadow:0 0 40px rgba(255,213,106,.08);
+      text-align:center;
+    }
+    .brand{
+      font-size:15px;
+      letter-spacing:4px;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+    h1{
+      margin:0;
+      font-size:clamp(42px,8vw,86px);
+      line-height:1;
+      color:var(--gold);
+      font-weight:800;
+    }
+    .sub{
+      margin-top:16px;
+      font-size:clamp(16px,2.2vw,24px);
+      color:#eee;
+    }
+    .price{
+      margin-top:26px;
+      font-size:clamp(34px,7vw,72px);
+      color:var(--gold);
+      font-weight:800;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:22px;
+      margin-top:24px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:26px;
+      box-shadow:0 0 30px rgba(255,213,106,.05);
+    }
+    .card h2{
+      margin:0 0 14px;
+      color:var(--gold);
+      font-size:28px;
+    }
+    .list{
+      display:grid;
+      gap:12px;
+      margin-top:14px;
+    }
+    .item{
+      border:1px solid rgba(255,213,106,.25);
+      border-radius:18px;
+      padding:14px 16px;
+      background:#0c0c0c;
+    }
+    .item b{
+      color:var(--gold);
+      display:block;
+      margin-bottom:4px;
+    }
+    .badge{
+      display:inline-block;
+      padding:8px 14px;
+      border:1px solid rgba(255,213,106,.35);
+      border-radius:999px;
+      color:var(--gold);
+      margin:6px 6px 0 0;
+      font-size:14px;
+    }
+    .note{
+      margin-top:18px;
+      color:#ddd;
+      line-height:1.6;
+    }
+    .formbox{
+      margin-top:26px;
+      background:#050505;
+      border:1px solid var(--line);
+      border-radius:30px;
+      padding:32px 22px;
+      box-shadow:0 0 40px rgba(255,213,106,.05);
+    }
+    .formbox h3{
+      margin:0 0 18px;
+      font-size:clamp(26px,4vw,42px);
+      color:#fff;
+    }
+    .formgrid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    input,select,textarea{
+      width:100%;
+      padding:18px 18px;
+      border-radius:18px;
+      border:1px solid rgba(255,213,106,.35);
+      background:#0b0b0d;
+      color:#fff;
+      font-size:18px;
+      outline:none;
+    }
+    textarea{
+      min-height:140px;
+      resize:vertical;
+      grid-column:1/-1;
+    }
+    button{
+      width:100%;
+      margin-top:18px;
+      padding:20px;
+      border:0;
+      border-radius:18px;
+      background:linear-gradient(180deg,#ffe08a,#e0b94c);
+      color:#fff;
+      font-size:28px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .cta{
+      margin-top:20px;
+      text-align:center;
+      color:var(--gold);
+      font-size:18px;
+    }
+    .footer{
+      text-align:center;
+      margin-top:28px;
+      color:#c8b27a;
+      font-size:14px;
+    }
+    @media (max-width: 860px){
+      .grid,.formgrid{grid-template-columns:1fr}
+      .wrap{width:94%}
+      .hero{padding:28px 16px}
+      .card,.formbox{padding:20px 16px}
+      button{font-size:22px}
+    }
+  </style>
 </head>
-
 <body>
+  <div class="wrap">
 
-<div class="wrap">
+    <section class="hero">
+      <div class="brand">SƠN BẠCH SIGNATURE</div>
+      <h1>TÀI SẢN LÕI<br>TRUNG TÂM QUẬN 1</h1>
+      <div class="sub">Tài sản lõi không tái tạo · Trung tâm Quận 1</div>
+      <div class="price">1.250 TỶ</div>
+    </section>
 
-<div class="hero">
-  <h1>SƠN BẠCH SIGNATURE</h1>
-  <p>Tài sản lõi không tái tạo · Trung tâm Quận 1</p>
-  <div class="price">1.250 TỶ</div>
-</div>
+    <section class="grid">
+      <div class="card">
+        <h2>Thông tin nổi bật</h2>
+        <div class="list">
+          <div class="item"><b>Vị trí</b>Trục lõi trung tâm Quận 1 – khu vực biểu tượng giá trị</div>
+          <div class="item"><b>Quy mô</b>Tài sản hiếm, phù hợp quỹ đầu tư – tập đoàn – khách VIP</div>
+          <div class="item"><b>Khai thác</b>Khách sạn, cao ốc văn phòng, mixed-use, tài sản giữ tiền</div>
+          <div class="item"><b>Pháp lý</b>Hồ sơ cung cấp sau NDA và xác minh khách hàng</div>
+        </div>
+      </div>
 
-<div class="card">
-  <h2>Đăng ký nhận NDA & hồ sơ sơ bộ</h2>
+      <div class="card">
+        <h2>Tệp khách phù hợp</h2>
+        <span class="badge">Nhà đầu tư lớn</span>
+        <span class="badge">Family Office</span>
+        <span class="badge">Quỹ đầu tư</span>
+        <span class="badge">Tập đoàn</span>
+        <span class="badge">Khách mua giữ tài sản</span>
+        <div class="note">
+          Tài sản dành cho người mua thực, có năng lực tài chính và cần hồ sơ kín để thẩm định sâu.
+        </div>
+      </div>
+    </section>
 
-  <form id="leadForm">
+    <section class="formbox">
+      <h3>Đăng ký nhận NDA & hồ sơ sơ bộ</h3>
+      <div class="formgrid">
+        <input type="text" placeholder="Họ và tên">
+        <input type="text" placeholder="Số điện thoại">
+        <input type="email" placeholder="Email">
+        <select>
+          <option>Mục đích mua</option>
+          <option>Đầu tư giữ tài sản</option>
+          <option>Mua khai thác</option>
+          <option>Mua cho tập đoàn</option>
+        </select>
+        <select>
+          <option>Ngân sách</option>
+          <option>Dưới 300 tỷ</option>
+          <option>300 - 700 tỷ</option>
+          <option>700 - 1.250 tỷ</option>
+          <option>Trên 1.250 tỷ</option>
+        </select>
+        <input type="text" placeholder="Công ty / đơn vị">
+        <textarea placeholder="Ghi chú"></textarea>
+      </div>
+      <button>GỬI THÔNG TIN – NHẬN NDA</button>
+      <div class="cta">Liên hệ trực tiếp: Mr. Sơn Bạch – 0858 999 934</div>
+    </section>
 
-    <input name="name" placeholder="Họ và tên" required>
-    <input name="phone" placeholder="Số điện thoại" required>
-    <input name="email" placeholder="Email">
+    <div class="footer">
+      © Sơn Bạch Signature | Tài sản lõi trung tâm | Hồ sơ kín dành cho khách phù hợp
+    </div>
 
-    <select name="purpose" required>
-      <option value="">Mục đích mua</option>
-      <option>Đầu tư</option>
-      <option>Khai thác</option>
-      <option>Trụ sở</option>
-    </select>
-
-    <select name="budget" required>
-      <option value="">Ngân sách</option>
-      <option>&lt;200 tỷ</option>
-      <option>200-500 tỷ</option>
-      <option>&gt;500 tỷ</option>
-    </select>
-
-    <textarea name="note" placeholder="Ghi chú"></textarea>
-
-    <button type="submit">GỬI THÔNG TIN – NHẬN NDA</button>
-
-  </form>
-
-  <div id="result"></div>
-
-</div>
-
-</div>
-
-<script>
-const form = document.getElementById('leadForm');
-const result = document.getElementById('result');
-
-form.addEventListener('submit', function(e){
-  e.preventDefault();
-
-  const data = Object.fromEntries(new FormData(form));
-
-  if(!data.name || !data.phone){
-    result.innerHTML = "Vui lòng nhập đủ thông tin";
-    return;
-  }
-
-  result.innerHTML = "Đã gửi thành công! Sơn Bạch sẽ liên hệ.";
-  form.reset();
-});
-</script>
-
+  </div>
 </body>
 </html>
