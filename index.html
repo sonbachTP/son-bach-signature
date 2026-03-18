@@ -14,13 +14,21 @@
       --muted:#cbb77a;
       --line:#5d4511;
       --red:#dd2222;
+      --blue:#1877f2;
+      --blue2:#0d5bd3;
+      --green:#00c853;
+      --green2:#009624;
     }
     *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{
       margin:0;
       font-family:Arial, Helvetica, sans-serif;
-      background:linear-gradient(180deg,#050505,#0a0a0a 30%,#050505);
+      background:
+        radial-gradient(circle at top, rgba(255,213,106,.08), transparent 25%),
+        linear-gradient(180deg,#050505,#0a0a0a 30%,#050505);
       color:var(--text);
+      padding-bottom:110px;
     }
     .wrap{
       width:min(1100px,92%);
@@ -28,14 +36,32 @@
       padding:28px 0 60px;
     }
     .hero{
+      position:relative;
+      overflow:hidden;
       border:1px solid var(--line);
       border-radius:28px;
       padding:34px 22px;
       background:
         radial-gradient(circle at top, rgba(255,213,106,.10), transparent 35%),
         linear-gradient(180deg,#111,#070707);
-      box-shadow:0 0 40px rgba(255,213,106,.08);
+      box-shadow:
+        0 0 40px rgba(255,213,106,.08),
+        inset 0 0 30px rgba(255,213,106,.03);
       text-align:center;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:auto -20% -40% auto;
+      width:280px;
+      height:280px;
+      background:radial-gradient(circle, rgba(255,213,106,.10), transparent 65%);
+      pointer-events:none;
+      animation:floatGlow 5s ease-in-out infinite;
+    }
+    @keyframes floatGlow{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
     }
     .brand{
       font-size:15px;
@@ -47,8 +73,11 @@
       margin:0;
       font-size:clamp(42px,8vw,86px);
       line-height:1;
-      color:var(--gold);
       font-weight:800;
+      background:linear-gradient(180deg,#fff0a6 0%, #ffd56a 45%, #c99a1e 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow:0 0 18px rgba(255,213,106,.10);
     }
     .sub{
       margin-top:16px;
@@ -58,8 +87,16 @@
     .price{
       margin-top:26px;
       font-size:clamp(34px,7vw,72px);
-      color:var(--gold);
       font-weight:800;
+      background:linear-gradient(180deg,#fff0a6 0%, #ffd56a 45%, #c99a1e 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      text-shadow:0 0 20px rgba(255,213,106,.18);
+      animation:goldPulse 2s ease-in-out infinite;
+    }
+    @keyframes goldPulse{
+      0%,100%{filter:brightness(1)}
+      50%{filter:brightness(1.16)}
     }
     .grid{
       display:grid;
@@ -68,11 +105,15 @@
       margin-top:24px;
     }
     .card{
-      background:var(--card);
+      background:
+        linear-gradient(180deg, rgba(255,213,106,.03), transparent 20%),
+        var(--card);
       border:1px solid var(--line);
       border-radius:26px;
       padding:26px;
-      box-shadow:0 0 30px rgba(255,213,106,.05);
+      box-shadow:
+        0 0 30px rgba(255,213,106,.05),
+        inset 0 0 20px rgba(255,213,106,.02);
     }
     .card h2{
       margin:0 0 14px;
@@ -103,6 +144,7 @@
       color:var(--gold);
       margin:6px 6px 0 0;
       font-size:14px;
+      background:rgba(255,213,106,.03);
     }
     .note{
       margin-top:18px;
@@ -111,11 +153,15 @@
     }
     .formbox{
       margin-top:26px;
-      background:#050505;
+      background:
+        linear-gradient(180deg, rgba(255,213,106,.03), transparent 18%),
+        #050505;
       border:1px solid var(--line);
       border-radius:30px;
       padding:32px 22px;
-      box-shadow:0 0 40px rgba(255,213,106,.05);
+      box-shadow:
+        0 0 40px rgba(255,213,106,.05),
+        inset 0 0 20px rgba(255,213,106,.02);
     }
     .formbox h3{
       margin:0 0 18px;
@@ -136,6 +182,11 @@
       color:#fff;
       font-size:18px;
       outline:none;
+      transition:.2s ease;
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:rgba(255,213,106,.65);
+      box-shadow:0 0 0 3px rgba(255,213,106,.08);
     }
     textarea{
       min-height:140px;
@@ -153,6 +204,18 @@
       font-size:28px;
       font-weight:800;
       cursor:pointer;
+      box-shadow:0 10px 25px rgba(224,185,76,.20);
+      animation:ctaBlink 1.8s ease-in-out infinite;
+    }
+    @keyframes ctaBlink{
+      0%,100%{
+        box-shadow:0 10px 25px rgba(224,185,76,.18), 0 0 0 rgba(255,213,106,0);
+        transform:scale(1);
+      }
+      50%{
+        box-shadow:0 10px 28px rgba(224,185,76,.30), 0 0 20px rgba(255,213,106,.18);
+        transform:scale(1.01);
+      }
     }
     .cta{
       margin-top:20px;
@@ -160,18 +223,131 @@
       color:var(--gold);
       font-size:18px;
     }
+    .social-row{
+      margin-top:14px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .social-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:220px;
+      padding:14px 20px;
+      border-radius:14px;
+      text-decoration:none;
+      font-size:18px;
+      font-weight:700;
+      transition:.2s ease;
+    }
+    .social-btn:hover{
+      transform:translateY(-1px) scale(1.02);
+    }
+    .facebook-btn{
+      background:linear-gradient(135deg,var(--blue),var(--blue2));
+      color:#fff;
+      box-shadow:0 8px 20px rgba(24,119,242,.35);
+      animation:blinkBlue 1.9s ease-in-out infinite;
+    }
+    .call-btn{
+      background:linear-gradient(135deg,#ffd76a,#d5a52a);
+      color:#111;
+      box-shadow:0 8px 20px rgba(255,215,106,.28);
+      animation:blinkGold 2s ease-in-out infinite;
+    }
+    .zalo-btn{
+      background:linear-gradient(135deg,var(--green),var(--green2));
+      color:#fff;
+      box-shadow:0 8px 20px rgba(0,200,83,.30);
+      animation:blinkGreen 2.1s ease-in-out infinite;
+    }
+    @keyframes blinkBlue{
+      0%,100%{box-shadow:0 8px 20px rgba(24,119,242,.30)}
+      50%{box-shadow:0 8px 28px rgba(24,119,242,.50),0 0 18px rgba(24,119,242,.20)}
+    }
+    @keyframes blinkGold{
+      0%,100%{box-shadow:0 8px 20px rgba(255,215,106,.26)}
+      50%{box-shadow:0 8px 28px rgba(255,215,106,.40),0 0 18px rgba(255,215,106,.18)}
+    }
+    @keyframes blinkGreen{
+      0%,100%{box-shadow:0 8px 20px rgba(0,200,83,.26)}
+      50%{box-shadow:0 8px 28px rgba(0,200,83,.42),0 0 18px rgba(0,200,83,.18)}
+    }
     .footer{
       text-align:center;
       margin-top:28px;
       color:#c8b27a;
       font-size:14px;
+      line-height:1.5;
     }
+
+    /* THANH NÚT NỔI */
+    .floating-bar{
+      position:fixed;
+      left:50%;
+      bottom:14px;
+      transform:translateX(-50%);
+      width:min(720px,94%);
+      background:rgba(10,10,10,.95);
+      border:1px solid rgba(255,213,106,.28);
+      border-radius:20px;
+      padding:10px;
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:10px;
+      box-shadow:
+        0 10px 35px rgba(0,0,0,.45),
+        0 0 20px rgba(255,213,106,.06);
+      backdrop-filter:blur(10px);
+      z-index:9999;
+    }
+    .float-btn{
+      text-decoration:none;
+      text-align:center;
+      padding:13px 8px;
+      border-radius:14px;
+      font-size:16px;
+      font-weight:800;
+      letter-spacing:.2px;
+      transition:.2s ease;
+    }
+    .float-btn:hover{
+      transform:translateY(-1px) scale(1.02);
+    }
+    .float-facebook{
+      background:linear-gradient(135deg,var(--blue),var(--blue2));
+      color:#fff;
+      animation:blinkBlue 1.9s ease-in-out infinite;
+    }
+    .float-call{
+      background:linear-gradient(135deg,#ffd76a,#d5a52a);
+      color:#111;
+      animation:blinkGold 2s ease-in-out infinite;
+    }
+    .float-zalo{
+      background:linear-gradient(135deg,var(--green),var(--green2));
+      color:#fff;
+      animation:blinkGreen 2.1s ease-in-out infinite;
+    }
+
     @media (max-width: 860px){
       .grid,.formgrid{grid-template-columns:1fr}
       .wrap{width:94%}
       .hero{padding:28px 16px}
       .card,.formbox{padding:20px 16px}
       button{font-size:22px}
+      .social-btn{min-width:100%;font-size:17px}
+      .floating-bar{
+        width:94%;
+        gap:8px;
+        padding:8px;
+      }
+      .float-btn{
+        font-size:14px;
+        padding:12px 6px;
+      }
     }
   </style>
 </head>
@@ -231,14 +407,29 @@
         <input type="text" placeholder="Công ty / đơn vị">
         <textarea placeholder="Ghi chú"></textarea>
       </div>
+
       <button>GỬI THÔNG TIN – NHẬN NDA</button>
+
       <div class="cta">Liên hệ trực tiếp: Mr. Sơn Bạch – 0858 999 934</div>
+
+      <div class="social-row">
+        <a class="social-btn facebook-btn" href="https://www.facebook.com/share/1DAdyHdjze/?mibextid=wwXIfr" target="_blank">🔵 XEM FACEBOOK SƠN BẠCH</a>
+        <a class="social-btn call-btn" href="tel:0858999934">📞 GỌI NGAY 0858 999 934</a>
+        <a class="social-btn zalo-btn" href="https://zalo.me/0858999934" target="_blank">💬 CHAT ZALO</a>
+      </div>
     </section>
 
     <div class="footer">
       © Sơn Bạch Signature | Tài sản lõi trung tâm | Hồ sơ kín dành cho khách phù hợp
     </div>
 
+  </div>
+
+  <!-- THANH NÚT NỔI DƯỚI MÀN HÌNH -->
+  <div class="floating-bar">
+    <a class="float-btn float-facebook" href="https://www.facebook.com/share/1DAdyHdjze/?mibextid=wwXIfr" target="_blank">🔵 Facebook</a>
+    <a class="float-btn float-call" href="tel:0858999934">📞 Gọi ngay</a>
+    <a class="float-btn float-zalo" href="https://zalo.me/0858999934" target="_blank">💬 Zalo</a>
   </div>
 </body>
 </html>
